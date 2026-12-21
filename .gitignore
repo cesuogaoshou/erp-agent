@@ -1,0 +1,12 @@
+agent/
+.env
+.env.*
+!.env.example
+__pycache__/
+.pytest_cache/
+.venv/
+campus.db
+campus.db-*
+frontend/node_modules/
+frontend/dist/
+frontend/*.tsbuildinfo

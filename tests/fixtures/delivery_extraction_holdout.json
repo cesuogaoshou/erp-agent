@@ -1,0 +1,98 @@
+[
+  {
+    "id": "both_complete",
+    "text": "定制帆布袋：60个，2026-12-18 09:15送达。参赛证：60张，2026-12-18 16:45到校。",
+    "expected": {
+      "BAG": {"status": "proposed", "batches": [[60, "2026-12-18T09:15:00+08:00"]]},
+      "BADGE": {"status": "proposed", "batches": [[60, "2026-12-18T16:45:00+08:00"]]}
+    }
+  },
+  {
+    "id": "colloquial_badge",
+    "text": "证件六十张，2026-12-18 16:00能送到。定制帆布袋照旧。",
+    "expected": {
+      "BAG": {"status": "unchanged", "batches": []},
+      "BADGE": {"status": "proposed", "batches": [[60, "2026-12-18T16:00:00+08:00"]]}
+    }
+  },
+  {
+    "id": "split_colloquial_late",
+    "text": "帆布袋先到二十五个，2026-12-18 10:45到校；剩下三十五个，2026-12-19 14:30到校。参赛证照旧。",
+    "expected": {
+      "BAG": {"status": "proposed", "batches": [[25, "2026-12-18T10:45:00+08:00"], [35, "2026-12-19T14:30:00+08:00"]]},
+      "BADGE": {"status": "unchanged", "batches": []}
+    }
+  },
+  {
+    "id": "correction_full_replacement",
+    "text": "定制帆布袋：60个，2026-12-18 09:00到校。\n更正，上一条的定制帆布袋承诺作废，以此条为准：定制帆布袋60个，2026-12-19 11:00到校。参赛证照旧。",
+    "expected": {
+      "BAG": {"status": "proposed", "batches": [[60, "2026-12-19T11:00:00+08:00"]]},
+      "BADGE": {"status": "unchanged", "batches": []}
+    }
+  },
+  {
+    "id": "correction_partial_unanchored",
+    "text": "定制帆布袋：60个，2026-12-18 15:00到校。参赛证照旧。\n补一句，袋子只能先到25个，别的现在说不准。",
+    "expected": {
+      "BAG": {"status": "needs_confirmation", "batches": []},
+      "BADGE": {"status": "unchanged", "batches": []}
+    }
+  },
+  {
+    "id": "negated_old_arrival",
+    "text": "定制帆布袋：原说60个在2026-12-18 11:00到校，那趟来不了。参赛证：60张，2026-12-18 14:30到校。",
+    "expected": {
+      "BAG": {"status": "needs_confirmation", "batches": []},
+      "BADGE": {"status": "proposed", "batches": [[60, "2026-12-18T14:30:00+08:00"]]}
+    }
+  },
+  {
+    "id": "shipment_and_relative",
+    "text": "定制帆布袋：60个，2026-12-18 09:00发货，次日到校。参赛证照旧。",
+    "expected": {
+      "BAG": {"status": "proposed", "batches": [[60, null]]},
+      "BADGE": {"status": "unchanged", "batches": []}
+    }
+  },
+  {
+    "id": "exact_cutoff",
+    "text": "定制帆布袋：60个，2026-12-18 17:00到校。参赛证：60张，2026-12-18 17:01到校。",
+    "expected": {
+      "BAG": {"status": "proposed", "batches": [[60, "2026-12-18T17:00:00+08:00"]]},
+      "BADGE": {"status": "proposed", "batches": [[60, "2026-12-18T17:01:00+08:00"]]}
+    }
+  },
+  {
+    "id": "range_and_omission",
+    "text": "定制帆布袋：这批能给20到30个，2026-12-18 13:20到校。",
+    "expected": {
+      "BAG": {"status": "needs_confirmation", "batches": []},
+      "BADGE": {"status": "needs_confirmation", "batches": []}
+    }
+  },
+  {
+    "id": "pending_pack_total",
+    "text": "定制帆布袋：一箱20个，箱数还没定，2026-12-18 13:00到校。参赛证照旧。",
+    "expected": {
+      "BAG": {"status": "needs_confirmation", "batches": []},
+      "BADGE": {"status": "unchanged", "batches": []}
+    }
+  },
+  {
+    "id": "invalid_calendar_date",
+    "text": "参赛证：60张，2026-12-32 11:00到校。定制帆布袋照旧。",
+    "expected": {
+      "BAG": {"status": "unchanged", "batches": []},
+      "BADGE": {"status": "proposed", "batches": [[60, null]]}
+    }
+  },
+  {
+    "id": "buyer_request_no_supplier_promise",
+    "text": "采购这边希望定制帆布袋60个在2026-12-18 15:00到校，麻烦你回一下能否做到。参赛证照旧。",
+    "expected": {
+      "BAG": {"status": "needs_confirmation", "batches": []},
+      "BADGE": {"status": "unchanged", "batches": []}
+    }
+  }
+]

@@ -1,0 +1,58 @@
+[
+  {
+    "id": "correction_scoped_retraction",
+    "group": "correction",
+    "messages": [
+      "定制帆布袋：11.60元/个，可供96个，16个一包，2026-12-17 09:30到货。\n参赛证：2.80元/张，可供68张，按张卖，2026-12-17 14:00到货。\n运费24元。",
+      "袋子降到每个十一块二。参赛证改成2.55元一张。",
+      "撤回刚才给参赛证的改价，证件仍按最初的2.80元/张；袋子每个十一块二继续有效。其他按第一条执行。"
+    ],
+    "expected": {"freight": 2400, "BAG": [1120, 96, 16, "2026-12-17T09:30:00+08:00"], "BADGE": [280, 68, 1, "2026-12-17T14:00:00+08:00"]}
+  },
+  {
+    "id": "correction_one_item_and_freight",
+    "group": "correction",
+    "messages": [
+      "定制帆布袋：9.70元/个，可供120个，20个一包，2026-12-16 15:30到货。\n参赛证：2.25元/张，可供75张，按张卖，2026-12-17 11:00到货。\n运费38元。",
+      "帆布袋仓库只剩80个，袋子的价格、包装和到校时间都照旧。两项一起发，这单运费收十二元，证件条件照旧。"
+    ],
+    "expected": {"freight": 1200, "BAG": [970, 80, 20, "2026-12-16T15:30:00+08:00"], "BADGE": [225, 75, 1, "2026-12-17T11:00:00+08:00"]}
+  },
+  {
+    "id": "explicit_withdrawals_keep_fixed_terms",
+    "group": "uncertainty",
+    "messages": [
+      "定制帆布袋：8.60元/个，可供100个，25个一包，2026-12-18 10:00到货。\n参赛证：2.10元/张，可供80张，按张卖，2026-12-18 14:00到货。\n包邮。",
+      "定制帆布袋：到货承诺取消，预计2026-12-18 10:00发货。\n运费待确认。\n证件与袋子的其他条件照旧。"
+    ],
+    "expected": {"freight": null, "BAG": [860, 100, 25, null], "BADGE": [210, 80, 1, "2026-12-18T14:00:00+08:00"]},
+    "expected_review_source": {"BAG.arrival_at": 2, "freight": 2}
+  },
+  {
+    "id": "unresolved_cross_message_pack_and_arrival",
+    "group": "uncertainty",
+    "messages": [
+      "定制帆布袋：10.40元/个，可供92个，20个一包，2026-12-17 16:00到货。\n参赛证：2.50元/张，可供96张，按张卖，2026-12-17 14:30到货。\n运费29元。",
+      "刚收到袋子的两份说法：业务称20个一包，仓库称10个一包，哪份算数还没定。证件的到校时间也有冲突：2026-12-17 14:30和2026-12-18 09:00两个说法都未经确认。其余条件维持。"
+    ],
+    "expected": {"freight": 2900, "BAG": [1040, 92, null, "2026-12-17T16:00:00+08:00"], "BADGE": [250, 96, 1, null]},
+    "expected_review_source": {"BAG.package_multiple": 2, "BADGE.arrival_at": 2}
+  },
+  {
+    "id": "sparse_quote_ignores_requested_quantity",
+    "group": "missing",
+    "messages": [
+      "你们问的参赛证60张我已记下。定制帆布袋：7.80元/个。参赛证的报价还没给。这条先只报袋子的单价。"
+    ],
+    "expected": {"freight": null, "BAG": [780, null, null, null], "BADGE": [null, null, null, null]}
+  },
+  {
+    "id": "sparse_quote_with_partial_confirmations",
+    "group": "missing",
+    "messages": [
+      "定制帆布袋可供72个，按个卖。参赛证的单价明确是每张两块三，证件包装还没决定。袋子预计2026-12-16 15:00发货。两种货的到校时间以后再确认，运费另算。"
+    ],
+    "expected": {"freight": null, "BAG": [null, 72, 1, null], "BADGE": [230, null, null, null]},
+    "expected_review_source": {"freight": 1, "BAG.arrival_at": 1, "BADGE.package_multiple": 1, "BADGE.arrival_at": 1}
+  }
+]

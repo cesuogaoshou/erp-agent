@@ -1,0 +1,87 @@
+name: campus-procurement
+x-backend: &backend
+  image: campus-procurement-backend:local
+  build:
+    context: .
+    target: backend
+x-database-env: &database-env
+  ERP_DATABASE_URL: mysql+pymysql://erp:campus-local-db@mysql/erp
+x-api: &api
+  <<: *backend
+  environment:
+    <<: *database-env
+    ERP_AUTH_MODE: accounts
+    ERP_REDIS_URL: redis://redis:6379/0
+    ERP_PREFILL_RATE_LIMIT: ${ERP_PREFILL_RATE_LIMIT:-5}
+    ERP_PREFILL_RATE_WINDOW_SECONDS: ${ERP_PREFILL_RATE_WINDOW_SECONDS:-60}
+  depends_on:
+    init:
+      condition: service_completed_successfully
+    redis:
+      condition: service_started
+  healthcheck:
+    test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health/ready', timeout=2).close()"]
+    interval: 3s
+    timeout: 3s
+    retries: 8
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+      MYSQL_DATABASE: erp
+      MYSQL_USER: erp
+      MYSQL_PASSWORD: campus-local-db
+    healthcheck:
+      test: [CMD-SHELL, 'MYSQL_PWD="$$MYSQL_PASSWORD" mysql -h 127.0.0.1 -u "$$MYSQL_USER" "$$MYSQL_DATABASE" -e "SELECT 1"']
+      interval: 3s
+      timeout: 3s
+      retries: 30
+    volumes:
+      - erp_mysql:/var/lib/mysql
+  redis:
+    image: redis:7-alpine
+    command: [redis-server, --appendonly, "yes", --appendfsync, everysec]
+    volumes:
+      - erp_redis:/data
+  init:
+    <<: *backend
+    environment:
+      <<: *database-env
+      ERP_ACCOUNT_BOOTSTRAP_PASSWORDS: ${ERP_ACCOUNT_BOOTSTRAP_PASSWORDS:-}
+    depends_on:
+      mysql:
+        condition: service_healthy
+    command: [sh, -ec, "python -m alembic upgrade head && python -m backend.seed && python -m backend.accounts"]
+  api-a:
+    <<: *api
+    ports: ["127.0.0.1:${ERP_API_A_PORT:-18181}:8000"]
+  api-b:
+    <<: *api
+    ports: ["127.0.0.1:${ERP_API_B_PORT:-18182}:8000"]
+  worker:
+    <<: *backend
+    environment:
+      <<: *database-env
+      ERP_MODEL_URL: ${ERP_MODEL_URL:-}
+      ERP_MODEL_NAME: ${ERP_MODEL_NAME:-}
+      ERP_MODEL_KEY: ${ERP_MODEL_KEY:-}
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    command: [python, -m, backend.prefill_worker]
+    restart: on-failure
+    stop_grace_period: 35s
+  web:
+    build:
+      context: .
+      target: web
+    ports: ["127.0.0.1:${ERP_WEB_PORT:-18180}:80"]
+    depends_on:
+      api-a:
+        condition: service_healthy
+      api-b:
+        condition: service_healthy
+volumes:
+  erp_mysql:
+  erp_redis:

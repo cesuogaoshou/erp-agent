@@ -1,0 +1,24 @@
+# 项目索引
+
+- [业务背景](BACKGROUND.md)记录校园采购场景和人员职责。
+- [一期需求](REQUIREMENTS.md)记录业务范围和规则。
+- [验收样例](CAMPUS_EVENT_PROCUREMENT_ACCEPTANCE.md)记录请购单、报价和预期结果。
+- [一期架构](ARCHITECTURE.md)记录技术选型、模块职责和一致性设计要求。
+- [实现顺序](IMPLEMENTATION_PLAN.md)记录各段交付与完成条件。
+- [API 契约](API.md)记录报价、核验、草稿和审批接口。
+- [报价预填验收](QUOTE_PREFILL_ACCEPTANCE.md)记录固定样例和对照步骤。
+- [报价预填对照结果](QUOTE_PREFILL_RESULTS.md)记录规则基线和真实模型的提取结果。
+- [路线图](ROADMAP.md)记录阶段安排和后续扩展条件。
+- 本地工作状态见 `agent/TASK.md`。
+- 交期变更查询的[需求](DELIVERY_IMPACT_REQUIREMENTS.md)、[验收](DELIVERY_IMPACT_ACCEPTANCE.md)与[验证结果](DELIVERY_IMPACT_RESULTS.md)。
+- 收货台账的[需求](FULFILLMENT_REQUIREMENTS.md)与[验收](FULFILLMENT_ACCEPTANCE.md)。
+- 校园库房的[需求](WAREHOUSE_REQUIREMENTS.md)与[验收](WAREHOUSE_ACCEPTANCE.md)。
+- [采购样板收口结果](PROCUREMENT_CLOSEOUT_RESULTS.md)记录跨模块验证和提取范围。
+- [单活动采购整体验收](PROCUREMENT_FINAL_ACCEPTANCE.md)记录工作台验收与新模拟报价对照方法。
+- [报价预填可靠性验收](QUOTE_REVIEW_RELIABILITY.md)记录高风险留空、失败恢复与人工核对操作量。
+- [MySQL 集成验收](MYSQL_ACCEPTANCE.md)记录迁移和并发业务用例。
+- 报价后台任务的[需求](PREFILL_JOBS_REQUIREMENTS.md)与[验收](PREFILL_JOBS_ACCEPTANCE.md)。
+- [Compose 与共享限额验收](DEPLOYMENT_ACCEPTANCE.md)记录启动顺序、多实例限额和降级验证。
+- [登录与活动权限验收](ACTIVITY_ACCESS_ACCEPTANCE.md)记录身份与资源边界的验证。
+- [本地演示冻结验收](FREEZE_ACCEPTANCE.md)记录冻结范围、真实部署结果和演示步骤。
+- 供应商异常处理的[需求](SUPPLIER_EXCEPTIONS_REQUIREMENTS.md)与[验收](SUPPLIER_EXCEPTIONS_ACCEPTANCE.md)。

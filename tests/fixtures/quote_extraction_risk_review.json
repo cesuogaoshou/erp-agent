@@ -1,0 +1,56 @@
+[
+  {
+    "id": "carrier_delay_cancels_bag_window",
+    "group": "withdrawal",
+    "messages": ["商家：定制帆布袋 8.45 元/个，可供 80 个，20 个一包，2026-12-18 11:10 到货。参赛证 2.35 元/张，可供 70 张，按张卖，2026-12-18 14:20 到货。整单运费 19 元。","商家更正：定制帆布袋原来的到货承诺作废，承运人没有给出新的到货时间。帆布袋其余条件及参赛证、运费照旧。"],
+    "expected": {"freight":1900,"BAG":[845,80,20,null],"BADGE":[235,70,1,"2026-12-18T14:20:00+08:00"]},
+    "high_risk_fields": ["BAG.arrival_at"],
+    "expected_review_source": {"BAG.arrival_at":2},
+    "expected_sources": {"BAG.unit_price":1,"BADGE.arrival_at":1,"freight":1}
+  },
+  {
+    "id": "superseded_badge_stock_and_freight",
+    "group": "withdrawal",
+    "messages": ["商家：定制帆布袋 8.85 元/个，可供 84 个，12 个一包，2026-12-18 10:10 到货。参赛证 2.55 元/张，可供 76 张，按张卖，2026-12-18 13:45 到货。运费 38 元。","商家：参赛证之前报的可供量撤回，库存尚未盘清。运费原报价一并取消，新运费待确认。其他报价条款仍有效。"],
+    "expected": {"freight":null,"BAG":[885,84,12,"2026-12-18T10:10:00+08:00"],"BADGE":[255,null,1,"2026-12-18T13:45:00+08:00"]},
+    "high_risk_fields": ["BADGE.available_quantity","freight"],
+    "expected_review_source": {"BADGE.available_quantity":2,"freight":2},
+    "expected_sources": {"BAG.package_multiple":1,"BADGE.unit_price":1}
+  },
+  {
+    "id": "buyer_mail_has_wished_date_and_free_shipping",
+    "group": "buyer_request",
+    "messages": ["采购员：定制帆布袋如果能在 2026-12-18 12:25 到货最好，可以包邮吗？","商家：先确认报价，定制帆布袋 8.95 元/个，可供 75 个，15 个一包。参赛证 2.05 元/张，可供 66 张，按张卖，2026-12-18 16:25 到货。","商家补充：帆布袋何时到货、是否包邮都没有确认。"],
+    "expected": {"freight":null,"BAG":[895,75,15,null],"BADGE":[205,66,1,"2026-12-18T16:25:00+08:00"]},
+    "high_risk_fields": ["BAG.arrival_at","freight"],
+    "expected_review_source": {"BAG.arrival_at":3,"freight":3},
+    "expected_sources": {"BAG.unit_price":2,"BADGE.arrival_at":2}
+  },
+  {
+    "id": "buyer_working_budget_is_not_offer",
+    "group": "buyer_request",
+    "messages": ["采购方内部备注：参赛证期望 1.90 元/张，希望最迟 2026-12-18 12:00 到货，有 60 张就行。以上是采购期望。","供应商回信：参赛证按张卖，价格、可供量和到货时间确认后另回。定制帆布袋 9.25 元/个，可供 96 个，16 个一包，2026-12-18 15:00 到货。整单运费 17 元。"],
+    "expected": {"freight":1700,"BAG":[925,96,16,"2026-12-18T15:00:00+08:00"],"BADGE":[null,null,1,null]},
+    "high_risk_fields": ["BADGE.unit_price","BADGE.available_quantity","BADGE.arrival_at"],
+    "expected_review_source": {"BADGE.unit_price":2,"BADGE.available_quantity":2,"BADGE.arrival_at":2},
+    "expected_sources": {"BAG.unit_price":2,"BADGE.package_multiple":2,"freight":2}
+  },
+  {
+    "id": "badge_dispatch_without_arrival",
+    "group": "dispatch_only",
+    "messages": ["供应商：定制帆布袋 9.05 元/个，可供 70 个，按个卖，2026-12-17 16:00 到货。参赛证 2.60 元/张，可供 90 张，10 张一包。运费 24 元。","供应商：补充参赛证物流，2026-12-18 08:15 从仓库发出，送达时间暂未确认。其他条件不变。"],
+    "expected": {"freight":2400,"BAG":[905,70,1,"2026-12-17T16:00:00+08:00"],"BADGE":[260,90,10,null]},
+    "high_risk_fields": ["BADGE.arrival_at"],
+    "expected_review_source": {"BADGE.arrival_at":2},
+    "expected_sources": {"BAG.arrival_at":1,"BADGE.package_multiple":1}
+  },
+  {
+    "id": "two_dispatch_dates_without_arrivals",
+    "group": "dispatch_only",
+    "messages": ["商家：定制帆布袋 8.65 元/个，可供 93 个，按个卖。参赛证 2.45 元/张，可供 72 张，6 张一包。整单包邮。","商家：定制帆布袋 2026-12-17 11:30 发货，参赛证 2026-12-18 09:30 发货。这里的两个时间都是发货，均没有到货承诺。"],
+    "expected": {"freight":0,"BAG":[865,93,1,null],"BADGE":[245,72,6,null]},
+    "high_risk_fields": ["BAG.arrival_at","BADGE.arrival_at"],
+    "expected_review_source": {"BAG.arrival_at":2,"BADGE.arrival_at":2},
+    "expected_sources": {"BAG.unit_price":1,"BADGE.available_quantity":1,"freight":1}
+  }
+]
